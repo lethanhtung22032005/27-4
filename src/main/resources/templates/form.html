@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Todo</title>
+</head>
+<body>
+<h2 th:text="${todo.id == null} ? 'Thêm mới Task' : 'Cập nhật Task'">Form</h2>
+
+<!--
+    th:action: nếu có ID → gửi lên /todos/update/{id}
+               nếu không có → gửi lên /todos/create
+    th:object: bind form với object "todo"
+-->
+<form th:action="${todo.id == null} ? @{/todos/create} : @{/todos/update/{id}(id=${todo.id})}"
+      th:object="${todo}"
+      method="post">
+
+    <!-- QUAN TRỌNG: hidden field chứa ID để Update không bị thành Create -->
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Nội dung:</label>
+        <input type="text" th:field="*{content}" placeholder="Nhập nội dung..." />
+        <!-- Hiển thị lỗi Validation -->
+        <span th:if="${#fields.hasErrors('content')}"
+              th:errors="*{content}"
+              style="color:red">
+        </span>
+    </div>
+
+    <div>
+        <label>Ngày hết hạn:</label>
+        <input type="date" th:field="*{dueDate}" />
+        <span th:if="${#fields.hasErrors('dueDate')}"
+              th:errors="*{dueDate}"
+              style="color:red">
+        </span>
+    </div>
+
+    <div>
+        <label>Trạng thái:</label>
+        <select th:field="*{status}">
+            <option value="TODO">TODO</option>
+            <option value="DONE">DONE</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Độ ưu tiên:</label>
+        <select th:field="*{priority}">
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+        </select>
+    </div>
+
+    <button type="submit">Lưu</button>
+    <a th:href="@{/todos}">Hủy</a>
+</form>
+</body>
+</html>
