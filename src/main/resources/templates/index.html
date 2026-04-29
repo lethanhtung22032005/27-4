@@ -7,16 +7,12 @@
 <body>
 <h2>Danh sách Task</h2>
 
-<!-- ===== FLASH MESSAGE (Ngày 2) ===== -->
 <div th:if="${message}"
      style="background:#d4edda; padding:10px; color:green; margin-bottom:10px;">
     <p th:text="${message}"></p>
 </div>
 
-<!-- Nút thêm mới -->
 <a th:href="@{/todos/create}">+ Thêm mới Task</a>
-
-<!-- Bảng danh sách -->
 <table border="1" cellpadding="8">
     <thead>
     <tr>
@@ -35,15 +31,11 @@
         <td th:text="${todo.dueDate}"></td>
         <td th:text="${todo.status}"></td>
         <td th:text="${todo.priority}"></td>
+        <td th:text="${todo.content}"></td>
         <td>
-            <!-- Nút SỬA — truyền ID qua URL -->
-            <a th:href="@{/todos/edit/{id}(id=${todo.id})}">✏️ Sửa</a>
-
-            <!-- Nút XÓA — có confirm JS -->
+            <a th:href="@{/todos/edit/{id}(id=${todo.id})}">Sửa</a>
             <a th:href="@{/todos/delete/{id}(id=${todo.id})}"
-               onclick="return confirm('Bạn có chắc muốn xóa task này không?')">
-                🗑️ Xóa
-            </a>
+               onclick="return confirm('Xóa không?')">Xóa</a>
         </td>
     </tr>
     </tbody>
